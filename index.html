@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>出来高アプリへ移動中…</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:2.5em 1.2em;color:#243">
+<p>出来高アプリを開いています…</p>
+<p id="f" style="display:none">開かない場合は <a id="l" href="#">こちらをタップ</a> してください。</p>
+<script>
+  var u = new URLSearchParams(location.search).get('u');
+  // 安全のため appsheet.com への転送のみ許可（踏み台悪用を防止）
+  if (u && /^https:\/\/(www\.)?appsheet\.com\//.test(u)) {
+    document.getElementById('l').href = u;
+    document.getElementById('f').style.display = 'block';
+    location.replace(u);
+  }
+</script>
+</body></html>
